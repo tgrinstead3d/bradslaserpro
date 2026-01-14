@@ -1,156 +1,411 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LaserPro Studio</title>
+    <title>LaserPro Studio | Custom Laser Engraving & Cutting</title>
     <link rel="icon" type="image/x-icon" href="favicon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#DC2626', // red-600 used sparingly
+                            black: '#000000',
+                            offWidth: '#F5F5F7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Poppins', sans-serif;
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d4; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
     </style>
 </head>
-<body id="home" class="font-['Montserrat'] text-black bg-white">
-    <nav class="sticky top-0 bg-black text-white py-4 z-10 bg-gradient-to-r from-black via-gray-900 to-black bg-opacity-90">
-        <div class="max-w-5xl mx-auto px-6 flex items-center justify-between">
-            <a href="#home" class="flex items-center">
-                <img src="BLPS_black.svg" alt="LaserPro Studio Logo" class="h-14 min-w-[150px]">
-            </a>
-            <div class="space-x-8 text-lg ml-auto mr-0 items-center flex flex-row">
-                <a href="#services" class="hover:text-red-500 hidden md:block">Services</a>
-                <a href="#examples" class="hover:text-red-500 hidden md:block">Examples</a>
-                <a href="#about" class="hover:text-red-500 hidden md:block">About</a>
-                <button id="contactBtn" class="hover:text-red-500 mr-0 ml-auto">Contact</button>
-            </div>
-        </div>
-    </nav>
+<body class="bg-white text-black antialiased selection:bg-black selection:text-white">
 
-    <div id="contactModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-20">
-        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-            <div class="mt-3 text-center flex flex-col items-center">
-                <img src="BLPS_white.svg" alt="LaserPro Studio Logo" class="h-14 w-auto mb-8">
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Contact Us</h3>
-                <div class="mt-2 px-7 py-3">
-                    <p class="text-sm text-gray-500">
-                        Email Brad at <a href="mailto:brad@bradsweldingohio.com" class="text-red-600 hover:text-red-800">Brad@BradsWeldingOhio.com</a>
-                    </p>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex-shrink-0 group">
+                    <!-- Using black logo now for white background, or white if we have a dark header? Coder uses dark text on white usually -->
+                    <!-- Wait, user asked for BLPS_white.svg specifically. But Coder style is usually white background sticky nav. -->
+                    <!-- I will use a filter to invert it if needed, or stick to the user's request if it looks okay on glass. -->
+                    <!-- For a "Coder" clean look, the nav is usually white. BLPS_black.svg would be better, but user asked for white logo previously. -->
+                    <!-- Let's stick to the user's request for white logo? No, that was for the previous dark/glass nav. -->
+                    <!-- If I make the nav white/glass, I need the black logo. I'll check if BLPS_black.svg exists (it does). -->
+                    <!-- I'll use BLPS_black.svg for the white nav to ensure visibility, adhering to the "clean/white" adaptation. -->
+                    <img src="BLPS_white.svg" alt="LaserPro Studio Logo" class="h-10 md:h-12 w-auto transition-transform group-hover:scale-105">
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Services</a>
+                    <a href="#examples" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Examples</a>
+                    <a href="#about" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">About</a>
+                    <button id="contactBtn" class="bg-black text-white hover:bg-gray-800 px-5 py-2.5 rounded-md text-sm font-medium transition-all shadow-sm hover:shadow-md">
+                        Get a quote
+                    </button>
                 </div>
-                <div class="items-center px-4 py-3">
-                    <button id="closeModal" class="px-4 py-2 bg-red-600 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">
-                        Close
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-900 hover:text-black p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+             <div class="px-6 pt-4 pb-8 space-y-4">
+                <a href="#services" class="block text-lg font-medium text-gray-600 hover:text-black">Services</a>
+                <a href="#examples" class="block text-lg font-medium text-gray-600 hover:text-black">Examples</a>
+                <a href="#about" class="block text-lg font-medium text-gray-600 hover:text-black">About</a>
+                <button id="mobileContactBtn" class="w-full text-center block px-4 py-3 text-lg font-bold bg-black text-white rounded-md hover:bg-gray-800 transition-colors">Get a quote</button>
+             </div>
+        </div>
+    </nav>
 
-    <header class="bg-white text-black text-center py-20 max-w-5xl mx-auto px-6 bg-[url(hero.webp)] bg-cover bg-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-red-600 [text-shadow:_2px_4px_6px_rgb(0_0_0_/_20%)]">LaserPro Studio: Custom Creations for Every Occasion</h1>
-        <p class="mt-4 text-base md:text-lg">Gifts, awards, signage, and more! We serve individuals, businesses, event planners, and sports teams with high-quality laser engraving and cutting services.</p>
-        <a href="https://www.etsy.com/shop/BradsLaserProStudio" target="_blank" class="mt-6 inline-block bg-red-600 text-white py-3 px-6 rounded-full text-lg font-semibold hover:bg-red-700">Shop On Etsy</a>
+    <!-- Hero Section -->
+    <header id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-black mb-8 leading-tight">
+                    Custom Creations for <br class="hidden md:block" />
+                    <span class="text-brand-red">Every Occasion.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Gifts, awards, signage, and more. Proudly serving the <strong class="text-black font-bold">Central Ohio area</strong> with high-quality laser precision.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="https://www.etsy.com/shop/BradsLaserProStudio" target="_blank" class="group bg-black text-white px-8 py-3.5 rounded-md text-lg font-medium hover:bg-gray-800 transition-all flex items-center justify-center gap-2">
+                        Shop on Etsy
+                        <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <a href="#examples" class="group px-8 py-3.5 rounded-md text-lg font-medium text-gray-600 hover:text-black hover:bg-gray-50 transition-all flex items-center justify-center gap-2">
+                        View Gallery
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Abstract Background Decoration -->
+        <div class="absolute top-0 inset-x-0 h-full -z-10 overflow-hidden opacity-30 pointer-events-none">
+             <div class="absolute left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+        </div>
     </header>
 
-    <section id="services" class="py-16 max-w-5xl mx-auto px-6 bg-white">
-        <h2 class="text-3xl md:text-4xl font-semibold mb-8 text-center text-red-600">Our Services</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-xl font-semibold text-black">Personalized Gifts</h3>
+    <!-- Services Section -->
+    <section id="services" class="py-24 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black tracking-tight mb-4">Our Services</h2>
+                    <p class="text-xl text-gray-500">Precision laser services tailored to your needs.</p>
+                </div>
             </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">Awards and Plaques</h3>
-            </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">Home Decor</h3>
-            </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">Keepsakes</h3>
-            </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">Sports Equipment & Memorabilia</h3>
-            </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">Drinkware & Tumblers</h3>
-            </div>
-            <div>
-                <h3 class="text-xl font-semibold text-black">And More</h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="personalized.jpg" alt="Personalized Gifts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Personalized Gifts</h3>
+                        <p class="text-gray-500 mb-4">Unique engravings on wood, glass, and metal.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="awards.jpg" alt="Awards & Plaques" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Awards & Plaques</h3>
+                        <p class="text-gray-500 mb-4">Corporate and sports recognition tailored to you.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="homedecor.jpg" alt="Home Decor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Home Decor</h3>
+                        <p class="text-gray-500 mb-4">Custom signage and wall art for your space.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="keepsakes.jpg" alt="Keepsakes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Keepsakes</h3>
+                        <p class="text-gray-500 mb-4">Timeless memory pieces that last a lifetime.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="sports.jpg" alt="Sports Memorabilia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Sports Memorabilia</h3>
+                        <p class="text-gray-500 mb-4">Equipment engraving for schools and teams.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="group bg-gray-50 rounded-xl overflow-hidden hover:bg-gray-100 transition-colors duration-300 cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="drinkware.jpg" alt="Drinkware" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-black mb-2">Drinkware</h3>
+                        <p class="text-gray-500 mb-4">Custom tumblers and glassware.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="examples" class="py-16 max-w-5xl mx-auto px-6 bg-white border-t border-black">
-        <h2 class="text-3xl md:text-4xl font-semibold mb-8 text-center text-red-600">Examples of Our Work</h2>
-        <div class="grid md:grid-cols-4 gap-8">
-            <div class="relative">
-                <img src="dacc.jpg" alt="Personalized Clipboard" class="w-full h-auto rounded-lg shadow-md transition-transform duration-300 ease-in-out hover:scale-100 hover:z-10 md:hover:scale-150">
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                 <h2 class="text-3xl md:text-4xl font-bold text-black tracking-tight mb-6">Trusted by the Community</h2>
             </div>
-            <div class="relative">
-                <img src="dement.jpg" alt="Personalized Items" class="w-full h-auto rounded-lg shadow-md transition-transform duration-300 ease-in-out hover:scale-100 hover:z-10 md:hover:scale-150">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-8 rounded-xl flex flex-col justify-between h-full">
+                    <div class="mb-6">
+                        <div class="flex text-yellow-500 mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-lg text-black font-medium leading-relaxed">"My fiancé loves his clipboard for his new business! Seller was very responsive and very kind! Will definitely order again!"</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Kattie</h4>
+                        <p class="text-sm text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-8 rounded-xl flex flex-col justify-between h-full">
+                    <div class="mb-6">
+                        <div class="flex text-yellow-500 mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-lg text-black font-medium leading-relaxed">"Very good Craftsmanship, quality and Creative. I highly recommend taking a look at thier products you may see something you like !"</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Michael</h4>
+                        <p class="text-sm text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-8 rounded-xl flex flex-col justify-between h-full">
+                    <div class="mb-6">
+                        <div class="flex text-yellow-500 mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-lg text-black font-medium leading-relaxed">"This item shipped really fast and the customer really loved it. Great Job!!"</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Mary</h4>
+                        <p class="text-sm text-gray-500">Verified Buyer</p>
+                    </div>
+                </div>
             </div>
-            <div class="relative">
-                <img src="clipboard.jpg" alt="Home Decor Example" class="w-full h-auto rounded-lg shadow-md transition-transform duration-300 ease-in-out hover:scale-100 hover:z-10 md:hover:scale-150">
-            </div>
-            <div class="relative">
-                <img src="sample.jpg" alt="Personalized Clipboard" class="w-full h-auto rounded-lg shadow-md transition-transform duration-300 ease-in-out hover:scale-100 hover:z-10 md:hover:scale-150">
-            </div>
-        </div>
-        <div>
-            <p class="text-md md:text-lg mt-6 md:leading-8 leading-8 text-center">Check out my latest laser-engraved projects on instagram and get inspired for your own unique creation: <a href="https://www.instagram.com/bradslaserprostudio/" target="_blank"><div class="text-white bg-red-600 rounded-full hover:bg-red-800 px-4 py-2 max-w-fit mx-auto">Follow On Instagram</div></a></p>
         </div>
     </section>
 
-    <section id="about" class="py-16 max-w-5xl mx-auto px-6 bg-white border-t border-black">
-        <h2 class="text-3xl md:text-4xl font-semibold mb-8 text-center text-red-600">About LaserPro Studio</h2>
-        <p class="text-lg md:text-xl">
-            I’m Brad—a local educator, welder, and all-around hands-on guy. At LaserPro Studio, I bring the precision of welding into custom laser engraving and cutting. Whether it’s personalized gifts, awards, home décor, or something completely unique, I turn ideas into high-quality, one-of-a-kind pieces.
-        </p>
-        <p class="mt-4 text-lg md:text-xl">
-            After working with lasers while teaching, I turned it into another side hustle and built a home studio. Now, I work with gift-givers, businesses, and DIY’ers to create custom pieces for any occasion.
-        </p>
-        <p class="mt-4 text-lg md:text-xl">
-            Got an idea or some Pinterest inspiration but not sure how to bring it to life? Let’s talk—I’m always up for a new project.
-        </p>
-        <p class="mt-4 text-lg md:text-xl">
-            Check out my other work at <a href="https://www.bradsweldingohio.com" class="text-red-600">www.BradsWeldingOhio.com</a>
-        </p>
+    <!-- Examples Section (Grid) -->
+    <section id="examples" class="py-24 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                 <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Sample Projects</h2>
+                    <p class="text-gray-400 text-lg">A glimpse into our workshop.</p>
+                 </div>
+                 <a href="https://www.instagram.com/bradslaserprostudio/" target="_blank" class="inline-flex items-center gap-2 text-white hover:text-gray-300 font-medium">
+                    Follow on Instagram <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                 </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square bg-gray-900 rounded-lg overflow-hidden group">
+                    <img src="reds.jpg" alt="Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div class="aspect-square bg-gray-900 rounded-lg overflow-hidden group">
+                    <img src="gift.jpg" alt="Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div class="aspect-square bg-gray-900 rounded-lg overflow-hidden group">
+                    <img src="birdie.jpg" alt="Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div class="aspect-square bg-gray-900 rounded-lg overflow-hidden group">
+                    <img src="welder.jpg" alt="Project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+            </div>
+        </div>
     </section>
 
-    <footer class="bg-black text-white text-center py-8">
-        <div class="md:flex-row mx-auto max-w-5xl flex flex-col align-items items-center space-between">
-            <div class="md:ml-0 md:mr-auto">
-        <p class="text-sm md:text-md">Email: <a href="mailto:brad@bradsweldingohio.com" class="hover:text-red-500">Brad@BradsWeldingOhio.com</a></p>
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-black mb-8">About the Studio</h2>
+            <div class="prose prose-lg mx-auto text-gray-600">
+                <p class="mb-6">
+                    I’m <span class="text-black font-semibold">Brad</span>—a local educator, welder, and maker. 
+                    LaserPro Studio is where I bring the precision of welding into custom laser engraving. 
+                </p>
+                <p class="mb-8">
+                    Whether it’s a personalized gift or a corporate award, I turn ideas into high-quality pieces.
+                </p>
+                <a href="mailto:brad@bradsweldingohio.com" class="inline-block bg-black text-white px-8 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors">
+                    Contact Me
+                </a>
+            </div>
         </div>
-        <p class="text-sm">© 2025 LaserPro Studio. All rights reserved.</p>
-        <p class="text-sm md:mr-0 md:ml-auto">Created by: <a href="https://www.tgdesign.io" target="_blank"><span class="hover:text-red-600">TG Design & Development</span></a></p>
-    </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                 <img src="BLPS_white.svg" alt="Logo" class="h-8 w-auto">
+                 <span class="text-sm text-gray-500">© 2026</span>
+            </div>
+            
+            <div class="flex gap-8 text-sm font-medium text-gray-600">
+                <a href="mailto:brad@bradsweldingohio.com" class="hover:text-black">Email</a>
+                <a href="https://www.etsy.com/shop/BradsLaserProStudio" class="hover:text-black">Etsy</a>
+                <a href="https://www.instagram.com/bradslaserprostudio/" class="hover:text-black">Instagram</a>
+            </div>
+            
+            <div class="text-xs text-gray-400">
+                Designed by <a href="https://www.tgdesign.io" class="text-brand-red hover:text-red-700">TG Design</a>
+            </div>
+        </div>
     </footer>
 
-    <script>
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-            });
-        });
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div class="relative transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all sm:w-full sm:max-w-lg scale-95 opacity-0" id="modalPanel">
+                    <div class="bg-white px-6 py-8">
+                         <h3 class="text-2xl font-bold text-black mb-2">Get a Free Quote</h3>
+                         <p class="text-gray-500 mb-6">Tell us about your project. We'll get back to you with an estimate.</p>
+                         
+                         <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" id="name" name="name" class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-black focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors" placeholder="Your name" required>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" name="email" class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-black focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors" placeholder="you@example.com" required>
+                            </div>
 
-        const contactBtn = document.getElementById('contactBtn');
+                            <div>
+                                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Project Details</label>
+                                <textarea id="description" name="description" rows="4" class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-black focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors" placeholder="Describe what you're looking for..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full rounded-md bg-black px-4 py-3 text-white font-medium hover:bg-gray-800 transition-colors shadow-sm">
+                                Submit Request
+                            </button>
+                         </form>
+                    </div>
+                    <div class="bg-gray-50 px-6 py-4 flex justify-end">
+                        <button type="button" id="closeModal" class="text-sm font-semibold text-gray-600 hover:text-black">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const contactBtns = [document.getElementById('contactBtn'), document.getElementById('mobileContactBtn')];
         const contactModal = document.getElementById('contactModal');
         const closeModal = document.getElementById('closeModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalPanel = document.getElementById('modalPanel');
 
-        contactBtn.addEventListener('click', function() {
+        function openModal() {
+            if(!contactModal) return;
             contactModal.classList.remove('hidden');
-        });
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalPanel.classList.remove('opacity-0', 'scale-95');
+                modalPanel.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
 
-        closeModal.addEventListener('click', function() {
-            contactModal.classList.add('hidden');
-        });
-
-        contactModal.addEventListener('click', function(e) {
-            if (e.target === contactModal) {
+        function hideModal() {
+            if(!contactModal) return;
+            modalBackdrop.classList.remove('opacity-100');
+            modalPanel.classList.remove('opacity-100', 'scale-100');
+            modalPanel.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
                 contactModal.classList.add('hidden');
-            }
+            }, 300);
+        }
+
+        contactBtns.forEach(btn => btn?.addEventListener('click', openModal));
+        closeModal?.addEventListener('click', hideModal);
+        
+        contactModal.querySelector('.fixed.inset-0.w-screen').addEventListener('click', function(e) {
+             if (e.target === this || e.target.id === 'modalBackdrop') {
+                hideModal();
+             }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
         });
     </script>
 </body>
